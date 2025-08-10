@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="軟體工程師個人作品集 - 專注於AI應用開發" />
+  <meta name="keywords" content="軟體工程師,全端開發,AI,Python" />
+  <title>個人作品集 - 軟體工程師</title>
+
+  <!-- 外部字體與圖標（如需完全離線可移除這兩行並改用系統字體） -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- 站內樣式 -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- 導航欄 -->
+  <nav>
+    <div class="nav-container">
+      <div class="logo">Portfolio</div>
+      <ul class="nav-links">
+        <li><a onclick="scrollToSection('about')">關於我</a></li>
+        <li><a onclick="scrollToSection('skills')">技能</a></li>
+        <li><a onclick="scrollToSection('experience')">經歷</a></li>
+        <li><a onclick="scrollToSection('education')">學歷</a></li>
+        <li><a onclick="scrollToSection('projects')">專案</a></li>
+        <li><a onclick="scrollToSection('contact')">聯絡</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="about">
+    <div class="hero-content">
+      <h1 id="heroName">魏志祐</h1>
+      <p class="subtitle" id="heroTitle">軟體工程師 | AI應用</p>
+      <div class="hero-buttons">
+        <button class="btn btn-primary" onclick="openChat()">
+          <i class="fas fa-comment"></i> 開始對話
+        </button>
+        <button class="btn btn-secondary" onclick="openPDF('resume.pdf', '個人履歷')">
+          <i class="fas fa-eye"></i> 瀏覽履歷
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 主要內容 -->
+  <div class="main-container">
+    <div class="content-grid">
+      <!-- 技能卡片 -->
+      <div class="card" id="skills">
+        <h2 class="card-title">
+          <i class="fas fa-code"></i> 技術專長
+        </h2>
+        <div class="skills-container" id="skillsContainer"></div>
+      </div>
+
+      <!-- 經驗卡片 -->
+      <div class="card" id="experience">
+        <h2 class="card-title">
+          <i class="fas fa-briefcase"></i> 工作經歷
+        </h2>
+        <div class="timeline" id="experienceTimeline"></div>
+      </div>
+
+      <!-- 學歷卡片 -->
+      <div class="card" id="education">
+        <!-- 內容由 JS 動態載入 -->
+      </div>
+    </div>
+
+    <!-- 專案展示 -->
+    <div class="card" id="projects" style="margin-top: 2rem;">
+      <h2 class="card-title">
+        <i class="fas fa-folder-open"></i> 專案作品
+      </h2>
+      <div class="projects-grid" id="projectsGrid"></div>
+    </div>
+
+    <!-- 證書展示區 -->
+    <div class="card" style="margin-top: 2rem;">
+      <h2 class="card-title">
+        <i class="fas fa-certificate"></i> 證照與文件
+      </h2>
+      <div class="certificates-section">
+        <div class="certificates-grid">
+          <div class="certificate-card" onclick="openPDF('training_certificate.pdf', '國際專案管理實務應用課程證明')">
+            <div class="certificate-icon">
+              <i class="fas fa-award"></i>
+            </div>
+            <div class="certificate-name">專案管理證書</div>
+            <button class="pdf-button">
+              <i class="fas fa-file-pdf"></i> 查看證書
+            </button>
+          </div>
+
+          <div class="certificate-card" onclick="openPDF('toeic_certificate.pdf', 'TOEIC 證書')">
+            <div class="certificate-icon">
+              <i class="fas fa-language"></i>
+            </div>
+            <div class="certificate-name">TOEIC 825分</div>
+            <button class="pdf-button">
+              <i class="fas fa-file-pdf"></i> 查看證書
+            </button>
+          </div>
+
+          <div class="certificate-card" onclick="openPDF('inventory_project.pdf', '物料即時庫存管理系統')">
+            <div class="certificate-icon">
+              <i class="fas fa-project-diagram"></i>
+            </div>
+            <div class="certificate-name">庫存管理專案</div>
+            <button class="pdf-button">
+              <i class="fas fa-file-pdf"></i> 查看文件
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 聯絡區塊 -->
+  <section class="contact-section" id="contact">
+    <div class="contact-content">
+      <h2>讓我們聯繫！</h2>
+      <p>我正在尋找新的機會，歡迎與我討論合作可能</p>
+      <div class="contact-links">
+        <a href="mailto:your.email@example.com" class="contact-link" id="emailLink">
+          <i class="fas fa-envelope"></i> Email
+        </a>
+        <a href="https://linkedin.com/in/yourprofile" class="contact-link" id="linkedinLink" target="_blank">
+          <i class="fab fa-linkedin"></i> LinkedIn
+        </a>
+        <a href="https://github.com/yourusername" class="contact-link" id="githubLink" target="_blank">
+          <i class="fab fa-github"></i> GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁尾 -->
+  <footer>
+    <p>&copy; 2025 個人作品集. All rights reserved.</p>
+  </footer>
+
+  <!-- PDF 模態框 -->
+  <div id="pdfModal" class="pdf-modal">
+    <div class="pdf-modal-content">
+      <span class="pdf-close" onclick="closePDF()">&times;</span>
+      <h2 class="pdf-title" id="pdfTitle">文件預覽</h2>
+      <iframe class="pdf-viewer" id="pdfViewer"></iframe>
+    </div>
+  </div>
+
+  <!-- 聊天機器人 -->
+  <div class="chat-widget">
+    <button class="chat-button" onclick="toggleChat()">
+      <i class="fas fa-comments"></i>
+    </button>
+    <div class="chat-window" id="chatWindow">
+      <div class="chat-header">
+        <h3>AI 助理</h3>
+        <button class="chat-close" onclick="toggleChat()">&times;</button>
+      </div>
+      <div class="quick-replies">
+        <button class="quick-reply" onclick="sendQuickReply('介紹一下你自己')">自我介紹</button>
+        <button class="quick-reply" onclick="sendQuickReply('你的技能專長')">技能</button>
+        <button class="quick-reply" onclick="sendQuickReply('工作經驗')">經驗</button>
+        <button class="quick-reply" onclick="sendQuickReply('你的Python經驗')">Python應用</button>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="message">
+          <div class="message-bot">
+            👋 你好！我是 AI 助理，有什麼想了解的嗎？你可以問我關於技能、經驗、專案或聯絡方式的問題。
+          </div>
+        </div>
+      </div>
+      <div class="chat-input-container">
+        <input type="text" class="chat-input" id="chatInput" placeholder="輸入訊息..."
+          onkeypress="if(event.key==='Enter') sendMessage()" />
+        <button class="chat-send" onclick="sendMessage()">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 站內腳本 -->
+  <script src="script.js"></script>
+</body>
+
+</html>
